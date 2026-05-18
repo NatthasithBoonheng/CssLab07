@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-fylo-dark-bg: #181f2a;
+  --color-fylo-dark-card: #202a3c;
+  --color-fylo-dark-hero: #1c2431;
+
+  --color-fylo-cyan: #65e2d9;
+  --color-fylo-blue: #339eac;
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-white text-slate-800 transition-colors duration-300 font-sans antialiased;
+  }
+
+  html.dark body {
+    @apply bg-fylo-dark-bg text-white;
+  }
+}
+
+@layer components {
+
+  .btn-accent {
+    @apply bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold py-3 px-8 rounded-full transition-all duration-200 shadow-md transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-cyan-500 cursor-pointer;
+  }
+
+  .input-field {
+    @apply w-full px-6 py-3 rounded-full text-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-400 border border-slate-300 transition-colors duration-300 bg-white placeholder-slate-400;
+  }
+
+  html.dark .input-field {
+    @apply border-transparent bg-slate-100;
+  }
+
+  .nav-link {
+    @apply text-slate-600 hover:text-slate-900 transition-colors duration-200 font-medium;
+  }
+
+  html.dark .nav-link {
+    @apply text-slate-300;
+  }
+
+  html.dark .nav-link:hover {
+    @apply text-white;
+  }
+
+  .testimonial-card {
+    @apply bg-slate-50 p-8 rounded-lg shadow-md border border-slate-100 flex flex-col justify-between transition-colors duration-300;
+  }
+
+  html.dark .testimonial-card {
+    @apply bg-fylo-dark-card border-transparent shadow-none;
+  }
+
+  .feature-card {
+    @apply flex flex-col items-center max-w-md mx-auto text-center;
+  }
+}
